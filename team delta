@@ -345,7 +345,7 @@ do
     end
     themeOk = registerTheme(true) or registerTheme(false)
 end
-local FONDO_ID = getgenv().UZ_FONDO_ID or "126052538927271"
+local FONDO_ID = getgenv().UZ_FONDO_ID or "77793267212808"
 local FONDO_IMG = "rbxassetid://" .. FONDO_ID
 pcall(function()
     local obj = game:GetObjects("rbxassetid://" .. FONDO_ID)[1]
@@ -603,7 +603,6 @@ Tabs.Sonidos = ConfigSection:Tab({ Title = "Audio", Icon = "solar:speaker-bold" 
 Tabs.Items = ConfigSection:Tab({ Title = "Apariencia", Icon = "solar:crown-star-bold" })
 Tabs.Guardado = ConfigSection:Tab({ Title = "Guardado", Icon = "solar:diskette-bold" })
 Tabs.Identidad = ConfigSection:Tab({ Title = "Identidad", Icon = "solar:user-id-bold" })
-Tabs.Scripts = Window:Tab({ Title = "Scripts", Icon = "solar:code-file-bold" })
 getgenv().UZL(20)
 local UzLimp, UzExtras, UzReg = {}, {}, {}
 local UzSnapshot, UzAplicar
@@ -12086,57 +12085,7 @@ do
         end)
     end
 end
-do
-    local function universoDe(placeId, respaldo)
-        local id = respaldo
-        pcall(function()
-            local r = game:HttpGet("https://apis.roblox.com/universes/v1/places/" .. placeId .. "/universe")
-            local d = HttpService:JSONDecode(r)
-            if d and d.universeId then
-                id = d.universeId
-            end
-        end)
-        return id
-    end
-    local function icono(placeId, respaldo)
-        local u = universoDe(placeId, respaldo)
-        return u and ("rbxthumb://type=GameIcon&id=" .. u .. "&w=256&h=256") or nil
-    end
-    local function copiar(txt, nombre)
-        local ok = pcall(function()
-            setclipboard(txt)
-        end)
-        pcall(function()
-            WindUI:Notify({ Title = "Scripts", Content = ok and (nombre .. " copiado.") or "Tu executor no permite copiar.", Duration = 3 })
-        end)
-    end
-    Tabs.Scripts:Section({ Title = "Más scripts de Team Delta", Icon = "solar:code-file-bold" })
-    local base = "https://uzivert-hub.onrender.com"
-    local LOADER_MM2 = 'loadstring(game:HttpGet("' .. base .. '/Api/UzivertHub/Auth2"))()'
-    local LOADER_UNI = 'loadstring(game:HttpGet("' .. base .. '/Api/Universal/Auth2/UzivertHub"))()'
-    pcall(function()
-        Tabs.Scripts:Paragraph({
-        Title = "Team Delta | Murder Mystery 2",
-        Desc = "El hub más usado. Funciona en Murder Mystery 2, Distrito, Duelos Latam, MMV y Prison Life (el selector detecta el juego).",
-        Image = icono(142823291, 66654135) or "solar:gamepad-bold",
-        ImageSize = 64,
-        Buttons = { { Title = "Copiar loader", Icon = "solar:copy-bold", Callback = function()
-            copiar(LOADER_MM2, "Loader de MM2")
-        end } },
-        })
-    end)
-    pcall(function()
-        Tabs.Scripts:Paragraph({
-        Title = "Team Delta | Universal",
-        Desc = "Script para cualquier juego.",
-        Image = icono(12879563417, nil) or "solar:global-bold",
-        ImageSize = 64,
-        Buttons = { { Title = "Copiar loader", Icon = "solar:copy-bold", Callback = function()
-            copiar(LOADER_UNI, "Loader Universal")
-        end } },
-        })
-    end)
-end
+
 do
     local RS = game : GetService ( "ReplicatedStorage" )
     local Run = game : GetService ( "RunService" )
