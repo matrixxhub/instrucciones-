@@ -584,7 +584,6 @@ local PrincipalesSection = Window:Section({ Title = "Combate", Opened = true })
 local VisualSection = Window:Section({ Title = "Visual", Opened = true })
 local FarmeoSection = Window:Section({ Title = "Recolección", Opened = true })
 local ConfigSection = Window:Section({ Title = "Configuraciones", Opened = true })
-local InfoSection = Window:Section({ Title = "Información", Opened = true })
 Tabs.Aim = PrincipalesSection:Tab({ Title = "Aimbot", Icon = "solar:target-bold" })
 Tabs.Knife = PrincipalesSection:Tab({ Title = "Knife", Icon = "sword" })
 Tabs.KillAll = PrincipalesSection:Tab({ Title = "Kill All", Icon = "solar:danger-triangle-bold" })
@@ -604,10 +603,6 @@ Tabs.Sonidos = ConfigSection:Tab({ Title = "Audio", Icon = "solar:speaker-bold" 
 Tabs.Items = ConfigSection:Tab({ Title = "Apariencia", Icon = "solar:crown-star-bold" })
 Tabs.Guardado = ConfigSection:Tab({ Title = "Guardado", Icon = "solar:diskette-bold" })
 Tabs.Identidad = ConfigSection:Tab({ Title = "Identidad", Icon = "solar:user-id-bold" })
-Tabs.Avisos = InfoSection:Tab({ Title = "Avisos", Icon = "solar:danger-triangle-bold" })
-Tabs.Reportar = InfoSection:Tab({ Title = "Reportar", Icon = "solar:chat-square-bold" })
-Tabs.Updates = InfoSection:Tab({ Title = "Updates", Icon = "solar:bell-bing-bold" })
-Tabs.Creditos = InfoSection:Tab({ Title = "Créditos", Icon = "solar:info-circle-bold" })
 Tabs.Scripts = Window:Tab({ Title = "Scripts", Icon = "solar:code-file-bold" })
 getgenv().UZL(20)
 local UzLimp, UzExtras, UzReg = {}, {}, {}
@@ -12692,166 +12687,6 @@ do
     end
 end
 do
-    local MENSAJE_CAT = [==[Bienvenido a Team Delta.
-
-Creador: andresdemon6999
-Discord oficial: https://discord.gg/eRwynW7SU]==]
-    local function mensajeCat(alCerrar)
-        pcall(function()
-            local TS = game:GetService("TweenService")
-            local parent = (gethui and gethui()) or game:GetService("CoreGui")
-            local viejo = parent:FindFirstChild("VertixMensajeCat")
-            if viejo then
-                viejo:Destroy()
-            end
-            local g = Instance.new("ScreenGui")
-            g.Name = "VertixMensajeCat"
-            g.ResetOnSpawn = false
-            g.IgnoreGuiInset = true
-            g.DisplayOrder = 2147483000
-            g.Parent = parent
-            local velo = Instance.new("Frame")
-            velo.Size = UDim2.fromScale(1, 1)
-            velo.BackgroundColor3 = Color3.fromRGB(10, 7, 18)
-            velo.BackgroundTransparency = 1
-            velo.BorderSizePixel = 0
-            velo.Parent = g
-            local card = Instance.new("CanvasGroup")
-            card.AnchorPoint = Vector2.new(0.5, 0.5)
-            card.Position = UDim2.new(0.5, 0, 0.5, 14)
-            card.Size = UDim2.new(0.9, 0, 0.8, 0)
-            card.BackgroundColor3 = Color3.fromRGB(30, 26, 46)
-            card.BorderSizePixel = 0
-            card.GroupTransparency = 1
-            card.Parent = g
-            local lim = Instance.new("UISizeConstraint")
-            lim.MaxSize = Vector2.new(440, 430)
-            lim.MinSize = Vector2.new(220, 220)
-            lim.Parent = card
-            local rc = Instance.new("UICorner")
-            rc.CornerRadius = UDim.new(0, 14)
-            rc.Parent = card
-            local st = Instance.new("UIStroke")
-            st.Color = Color3.fromRGB(150, 100, 235)
-            st.Thickness = 1.5
-            st.Parent = card
-            local tit = Instance.new("TextLabel")
-            tit.BackgroundTransparency = 1
-            tit.Position = UDim2.fromOffset(18, 14)
-            tit.Size = UDim2.new(1, -36, 0, 26)
-            tit.Font = Enum.Font.GothamBold
-            tit.TextSize = 19
-            tit.TextXAlignment = Enum.TextXAlignment.Left
-            tit.TextColor3 = Color3.fromRGB(255, 179, 184)
-            tit.Text = "Un mensaje de Cat"
-            tit.Parent = card
-            local linea = Instance.new("Frame")
-            linea.Position = UDim2.fromOffset(18, 46)
-            linea.Size = UDim2.new(1, -36, 0, 1)
-            linea.BorderSizePixel = 0
-            linea.BackgroundColor3 = Color3.fromRGB(96, 70, 150)
-            linea.Parent = card
-            local sc = Instance.new("ScrollingFrame")
-            sc.BackgroundTransparency = 1
-            sc.BorderSizePixel = 0
-            sc.Position = UDim2.fromOffset(18, 56)
-            sc.Size = UDim2.new(1, -36, 1, -122)
-            sc.ScrollBarThickness = 4
-            sc.ScrollBarImageColor3 = Color3.fromRGB(150, 100, 235)
-            sc.AutomaticCanvasSize = Enum.AutomaticSize.Y
-            sc.CanvasSize = UDim2.new()
-            sc.Parent = card
-            local cuerpo = Instance.new("TextLabel")
-            cuerpo.BackgroundTransparency = 1
-            cuerpo.Size = UDim2.new(1, -8, 0, 0)
-            cuerpo.AutomaticSize = Enum.AutomaticSize.Y
-            cuerpo.Font = Enum.Font.Gotham
-            cuerpo.TextSize = 15
-            cuerpo.TextWrapped = true
-            cuerpo.TextXAlignment = Enum.TextXAlignment.Left
-            cuerpo.TextYAlignment = Enum.TextYAlignment.Top
-            cuerpo.TextColor3 = Color3.fromRGB(234, 230, 246)
-            cuerpo.Text = MENSAJE_CAT
-            cuerpo.Parent = sc
-            local b = Instance.new("TextButton")
-            b.AnchorPoint = Vector2.new(0.5, 1)
-            b.Position = UDim2.new(0.5, 0, 1, -16)
-            b.Size = UDim2.fromOffset(150, 38)
-            b.BackgroundColor3 = Color3.fromRGB(130, 82, 222)
-            b.BorderSizePixel = 0
-            b.AutoButtonColor = true
-            b.Font = Enum.Font.GothamBold
-            b.TextSize = 15
-            b.TextColor3 = Color3.new(1, 1, 1)
-            b.Text = "Entendido"
-            b.Parent = card
-            local bc = Instance.new("UICorner")
-            bc.CornerRadius = UDim.new(0, 9)
-            bc.Parent = b
-            TS:Create(velo, TweenInfo.new(0.35), { BackgroundTransparency = 0.45 }):Play()
-            TS:Create(card, TweenInfo.new(0.4, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { GroupTransparency = 0, Position = UDim2.fromScale(0.5,
-            0.5) }):Play()
-            local cerrado = false
-            b.MouseButton1Click:Connect(function()
-                if cerrado then
-                    return
-                end
-                cerrado = true
-                if alCerrar then
-                    pcall(alCerrar)
-                end
-                TS:Create(velo, TweenInfo.new(0.25), { BackgroundTransparency = 1 }):Play()
-                local t = TS:Create(card, TweenInfo.new(0.25), { GroupTransparency = 1 })
-                t:Play()
-                t.Completed:Wait()
-                g:Destroy()
-            end)
-        end)
-    end
-    do
-        local archivo = tostring(getgenv().UZ_DIR_DUELOS or "Team Delta") .. "/cat_msg.dat"
-        local visto = false
-        pcall(function()
-            visto = (isfile and isfile(archivo)) == true
-        end)
-        if not visto then
-            task.delay(1.5, function()
-                mensajeCat(function()
-                    pcall(function()
-                        if writefile then
-                            writefile(archivo, "1")
-                        end
-                    end)
-                end)
-            end)
-        end
-    end
-    Tabs.Avisos:Button({ Title = "Ver mensaje de Cat", Callback = function()
-        mensajeCat()
-    end })
-    Tabs.Avisos:Section({ Title = "Avisos importantes" })
-    pcall(function()
-        Tabs.Avisos:Paragraph({ Title = "De nuevo Incidente · 16 de diciembre de 2026", Desc = "<font color='#FF5C5C'>Robo de código.</font>\n\nEste es el remake de lo que fue Uzivert Hub, volveremos a renacer.",
-        Icon = "solar:danger-triangle-bold" })
-    end)
-    pcall(function()
-        Tabs.Avisos:Paragraph({ Title = "Anti scam", Desc = "<font color='#FF5C5C'>Usar el script para robar armas está completamente prohibido, además contamos con un sistema anti auto trade y anti webhook; si el sistema detecta una de esas, las bloquea y cierra el juego.</font>",
-        Icon = "solar:danger-triangle-bold" })
-    end)
-    pcall(function()
-        Tabs.Avisos:Paragraph({ Title = "Mensaje de Vertix", Desc = "Todo va a regresar y mejor que nunca. No se preocupen, un anti cheat no podrá con nosotros.\n\natt: Cat",
-        Icon = "solar:info-circle-bold" })
-    end)
-    pcall(function()
-        Tabs.Avisos:Paragraph({ Title = "Aviso: caída del servicio", Desc = "<font color='#FF5C5C'>Por 5 días se cayó todo: la página, los scripts y el bot de Discord dejaron de funcionar.</font>\n\nYa está arreglado y estamos tomando medidas para que no vuelva a pasar.\n\nPedimos perdón por las molestias y gracias por la paciencia.\n\n<font color='#FFE7E9'>Att: Uzivert y su equipo</font>",
-        Icon = "solar:danger-triangle-bold" })
-    end)
-    pcall(function()
-        Tabs.Avisos:Paragraph({ Title = "Aviso importante", Desc = "El script está en fase de desarrollo. Puede contener bugs y errores. Si encontrás alguno, avisanos por el Discord oficial.",
-        Icon = "solar:info-circle-bold" })
-    end)
-end
-do
     local Players01 = game:GetService("Players")
     local ContentProvider01 = game:GetService("ContentProvider")
     local RunService01 = game:GetService("RunService")
@@ -13807,110 +13642,6 @@ do
     })
 end
 do
-    Tabs.Updates:Section({ Title = "Nuevas cosas agregadas" })
-    pcall(function()
-        Tabs.Updates:Paragraph({ Title = "Última actualización: v5.0 Remake · 18 de diciembre de 2026", Desc = "<font color='#FFE7E9'>Próximo Update ???</font>",
-        Icon = "solar:bell-bing-bold" })
-    end)
-    pcall(function()
-        Tabs.Updates:Paragraph({ Title = "Team Delta  v5.0 Remake  ·  18 dic 2026", Desc = "<font color='#FFEE00'>+Armas locales (pistolas y cuchillos)\n+Selector corporal del Auto Shoot\n+Godmode: reinicio forzado</font>\n<font color='#39FF88'>+TP Kill con pistola\n+Shoots corregidos de cerca\n+Skybox\n+Auto Fire</font>" })
-    end)
-    pcall(function()
-        Tabs.Updates:Paragraph({ Title = "Team Delta  v4.0  ·  14 dic 2026", Desc = "<font color='#FFEE00'>+TP Kill\n+Elevación\n+Reportar error o sugerencia (en Inicio)\n+Hitbox invisible en la zona de impacto</font>\n<font color='#39FF88'>+Auto Shoot más rápido (normal y total)\n+Sacar arma solo más rápido\n+Kill All Peligroso mejorado\n+Fly nuevo, también antes de la ronda\n+Under Map corregido\n+La ventana se cierra sola a los 30 segundos sin tocar</font>" })
-    end)
-    pcall(function()
-        Tabs.Updates:Paragraph({ Title = "Team Delta  v3.9  ·  11 dic 2026", Desc = "<font color='#FFEE00'>+Owner ESP\n+Admin ESP\n+Usuarios en línea (junto al nombre del hub)</font>\n<font color='#39FF88'>+Copiar avatar con lista de jugadores (en Apariencia)\n+ESP más fino: líneas, cubo y nombres</font>" })
-    end)
-    pcall(function()
-        Tabs.Updates:Paragraph({ Title = "Team Delta  v3.8  ·  7 dic 2026", Desc = "<font color='#FFEE00'>+Auto lanzado (Normal o Ráfaga)\n+Silent Aim con cuchillo\n+Ráfaga visual</font>\n<font color='#39FF88'>+Macro Legit y Potente\n+Pestaña Botones\n+Modo Noche\n+Triggerbot y Cursor Lock\n+Sliders sin moverse al hacer scroll</font>" })
-    end)
-    pcall(function()
-        Tabs.Updates:Paragraph({ Title = "Team Delta  v3.7", Desc = "<font color='#39FF88'>+Kill All Peligroso: nuevo método que no espera el contador de 5 segundos entre rondas; ataca solo a tus enemigos (no a otros mapas) y usa el cuchillo aura\n+ESP nuevo: Esqueleto (blanco, el color no se cambia)\n+ESP nuevo: Líneas hacia los enemigos y Cubo con esquinas, ahora con esquinas más gruesas\n+Estilo del resalte: relleno suave, relleno fuerte o contorno (ya no hay línea alrededor del cuerpo por defecto)\n+El color del ESP ahora es morado brillante por defecto\n+Speed: máximo bajado a 48 y ya no te regresa tanto a donde estabas (no avanza contra paredes y limita los tirones de lag)</font>",
-        Icon = "solar:moon-bold" })
-    end)
-    pcall(function()
-        Tabs.Updates:Paragraph({ Title = "Team Delta  v3.6", Desc = "<font color='#39FF88'>+Fly Speed arreglado: ya no da kick al activarlo (ahora vuela con el mismo método que Under Map)\n+Under Map y Fly Speed: sus paneles de botones ahora se crean igual que la UI del hub\n+Hitbox Expander arreglado: ya no da kick y los enemigos se mueven con normalidad\n+Cursores personalizados arreglados: ya no dan kick al activarlos\n+Los cursores siguen haciendo lo mismo, pero ahora se dibujan como la UI del hub</font>",
-        Icon = "solar:moon-bold" })
-    end)
-    pcall(function()
-        Tabs.Updates:Paragraph({ Title = "Team Delta  v3.5", Desc = "<font color='#39FF88'>+Tardamos 5 horas en encontrar la causa del kick y ya está resuelto\n+Mensaje \"Cargando Script...\" con puntitos animados al abrir el hub\n+Aviso \"Team Delta Duelos cargado\" cuando termina de cargar\n+Aim silencioso por radio corregido (ya no se rompe con el enemigo dentro del radio)\n+Hitbox Expander\n+Pestaña Peligroso: Fly Speed y Under Map\n+La UI propia de Uzivert sigue funcionando</font><font color='#FF5A5A'>\n-Pantalla de carga con nieve y música\n-Viñeta oscura con nieve al abrir la UI\n-Macro Beta\n-Triggerbot\n-Esquive automático (anillo)\n-Zigzag al moverte y zigzag extremo\n-Telekill\n-Hitbox Gigante\n-Anti-Aim</font>" })
-    end)
-    pcall(function()
-        Tabs.Updates:Paragraph({ Title = "Team Delta  v3.2", Desc = "<font color='#39FF88'>+Kill All actualizado con aura de cuchillo\n+Pestaña nueva Efectos (efectos de muerte)\n+Sonidos de muerte con nombre\n+UI propia de Uzivert: abre rápido, pestañas suaves y con iconos\n+Título con efecto navideño y nieve\n+Música navideña en la pantalla de carga\n+Sombrero navideño arreglado</font><font color='#FF4D4D'>\n-WindUI (reemplazada por la UI propia de Uzivert)</font>",
-        Icon = "solar:moon-bold" })
-    end)
-    pcall(function()
-        Tabs.Updates:Paragraph({ Title = "Team Delta  v3.1", Desc = "<font color='#39FF88'>+Pestaña nueva Avisos (Información)\n+Animaciones: sección Copiar Avatar (copia el avatar de otro jugador, solo en tu pantalla)\n+Carga más fluida y rápida</font>",
-        Icon = "solar:moon-bold" })
-    end)
-    pcall(function()
-        Tabs.Updates:Paragraph({ Title = "Team Delta  v3.0", Desc = "<font color='#39FF88'>+Tema navideño cálido (marrón, rojo y dorado) a juego con el fondo, nieve en la carga y al abrir el hub\n+Pestaña nueva Peligroso: Fly Speed (movido desde Movimiento) y Under Map (nuevo, te deja bajo el mapa con panel subir/bajar)</font>\n<font color='#FFE7E9'>Sin detecciones conocidas por el momento (no es una garantía)</font>",
-        Icon = "solar:gift-bold" })
-    end)
-    pcall(function()
-        Tabs.Updates:Paragraph({ Title = "Team Delta  v2.9", Desc = "<font color='#FFE7E9'><b>MACRO BETA</b></font>\n<font color='#39FF88'>+Sección nueva en Aimbot con 2 modos: sacar la pistola o disparar sin tenerla en la mano\n+Se activa solo con toques que parecen de disparo; ignora menús, el hub abierto y los arrastres de cámara</font>\n\n<font color='#FFE7E9'><b>TRIGGERBOT</b></font>\n<font color='#39FF88'>+Círculo del FOV visible en pantalla, centrado y con el tamaño del radio\n+El modo FOV queda por defecto y dispara solo cuando el enemigo entra al círculo\n+Más rápido: revisa cada 0.03 s</font>\n\n<font color='#FFE7E9'><b>MOVIMIENTO</b></font>\n<font color='#39FF88'>+Zigzag y Zigzag extremo ya no mueven la pantalla</font>\n\n<font color='#FFE7E9'><b>KILL ALL</b></font>\n<font color='#39FF88'>+Hitbox invisible más grande (24)\n+Golpes más rápidos, menos tiempo escondido y cambia de objetivo antes\n+El toque también alcanza a otros enemigos cerca</font>\n\n<font color='#FFE7E9'><b>INTERFAZ</b></font>\n<font color='#39FF88'>+Pantalla de carga con barra de sangre; el hub aparece al llegar a 100%\n+Novedades con verde brillante y ordenadas por secciones</font>\n\n<font color='#FFE7E9'>Sin detecciones conocidas por el momento (no es una garantía)</font>",
-        Icon = "solar:moon-bold" })
-    end)
-    pcall(function()
-        Tabs.Updates:Paragraph({ Title = "Team Delta  v2.8", Desc = "<font color='#39FF88'>+Fly Speed: panel nuevo con velocidad y botones subir/bajar, movimiento igual al de Fly de referencia\n+Kill All: ahora se pega justo bajo el pie del enemigo\n+Kill All: hitbox invisible en el cuchillo (se restaura al apagar)</font>\n<font color='#FFE7E9'>Sin detecciones conocidas por el momento (no es una garantía)</font>",
-        Icon = "solar:moon-bold" })
-    end)
-    pcall(function()
-        Tabs.Updates:Paragraph({ Title = "Team Delta  v2.7", Desc = "<font color='#39FF88'>+Visual: nueva sección con ESP, Skybox y Cursores\n+ESP: mostrar nombres con distancia\n+Cursores: 15 diseños de imagen, selector con vista previa y oculta el cursor del juego\n+Triggerbot con modo Solo cursor y modo FOV (redirige la bala)\n+Movimiento: Giro, Zigzag, Zigzag extremo y Esquive automático\n+Auto Kills: Telekill (solo arma)\n+Gráficos pasó a Skybox\n+Pestaña Aim renombrada a Aimbot\n+Fondo nuevo y efecto de sangre en el borde, el orb y el botón de Invisible\n+Botón de Invisible rediseñado (fantasma, más grande) y ahora guarda su posición\n+Tema oscuro rojo sangre con iconos sangre oscura\n+Viñeta oscura alrededor de la pantalla al abrir la UI\n+Se guardan todas las funciones (toggles, sliders, listas y colores)\n+Se arregló el orb que quedaba al cerrar el script</font>\n<font color='#FFE7E9'>Sin detecciones conocidas por el momento (no es una garantía)</font>",
-        Icon = "solar:moon-bold" })
-    end)
-    pcall(function()
-        Tabs.Updates:Paragraph({ Title = "Team Delta  v2.6", Desc = "<font color='#39FF88'>+Autoguardado y autocarga de tu configuración\n+Se guarda la posición del botón de Invisible\n+Sonidos personalizados: agrega tus propios IDs\n+6 sonidos nuevos de eliminación (Mambo, Risa Kris R, Love me, Ay me la clavaste, Domidios, Boyka)\n+Fondo nuevo y bordes plateados con rojo oscuro\n+Pestañas renombradas y rediseñadas (Aim, Vista, Evento, Racha, Audio)</font>\n<font color='#FFE7E9'>Sin detecciones conocidas por el momento (no es una garantía)</font>",
-        Icon = "solar:moon-bold" })
-    end)
-    pcall(function()
-        Tabs.Updates:Paragraph({ Title = "Team Delta  v2.5", Desc = "<font color='#39FF88'>+Pestaña Inicio (perfil, servidor, FPS y Ping, cambiar de servidor)\n+Pestaña Créditos con las redes del creador</font>",
-        Icon = "solar:moon-bold" })
-    end)
-    local lines = {
-    "+Fixed Platform (Movimiento)",
-    "+Fake Lag (Movimiento)",
-    "+Nuevas animaciones del Hub de MMV",
-    "+Sección Headless real (V1, V2, V3) en Apariencia",
-    "-Se quitó la pestaña de Música",
-    }
-    local out = {}
-    for i, l in ipairs(lines) do
-        local col = (string.sub(l, 1, 1) == "-") and "#FF4D4D" or "#3DDC84"
-        out[i] = "<font color='" .. col .. "'>" .. l .. "</font>"
-    end
-    pcall(function()
-        Tabs.Updates:Paragraph({
-        Title = "Team Delta  v2.4",
-        Desc = table.concat(out, "\n"),
-        Icon = "solar:moon-bold",
-        })
-    end)
-end
-do
-    local lines = {
-    "+Orb flotante de Team Delta",
-    "+Fondo y tema Vertix nuevos",
-    "+Borde plateado animado en la interfaz",
-    "+Botón bindable para Invisible",
-    "+API más segura",
-    "+Mejoras en la precisión",
-    "+Indetectable",
-    "+Optimización",
-    }
-    local out = {}
-    for i, l in ipairs(lines) do
-        out[i] = "<font color='#39FF88'>" .. l .. "</font>"
-    end
-    pcall(function()
-        Tabs.Updates:Paragraph({
-        Title = "Team Delta  v2.1",
-        Desc = table.concat(out, "\n"),
-        Icon = "solar:moon-bold",
-        })
-    end)
-end
-do
     local ES2EN = {
     ["Inicio"] = "Home",
     ["Inicio y Créditos"] = "Home & Credits",
@@ -14125,14 +13856,6 @@ do
 end
 getgenv().UZL(98)
 do
-    local CREADOR = {
-    Nombre = "andresdemon6999",
-    Rol = "Creador de Team Delta",
-    TikTok = "",
-    Discord = "https://discord.gg/eRwynW7SU",
-    RobloxId = 0,
-    FotoId = "126127732399369",
-    }
     local Stats = game:GetService("Stats")
     local MarketplaceService = game:GetService("MarketplaceService")
     local TeleportService = game:GetService("TeleportService")
@@ -14191,86 +13914,6 @@ do
     Image = "rbxthumb://type=GameIcon&id=" .. tostring(game.GameId) .. "&w=150&h=150", ImageSize = 56,
     })
     parrafo(T, { Title = "Jugadores", Desc = #Players:GetPlayers() .. " en este servidor" })
-    local TR = Tabs.Reportar
-    TR:Section({ Title = "Reportar error o sugerencia" })
-    local reporteTexto, reporteUltimo, reporteEnviando = "", 0, false
-    TR:Input({
-    Title = "Reportar error o sugerencia",
-    Placeholder = "Describe el error o sugerencia...",
-    Icon = "solar:chat-square-bold",
-    Callback = function(t)
-        reporteTexto = tostring(t or "")
-    end
-    })
-    parrafo(TR, { Title = "Qué se envía", Desc = "Tu mensaje, tu usuario de Roblox, el juego, tu ejecutor y la versión del hub. Hasta 3 reportes por hora." })
-    TR:Button({
-    Title = "Enviar reporte",
-    Callback = function()
-        local function aviso(c)
-            pcall(function()
-                WindUI:Notify({ Title = "Reporte", Content = c, Duration = 4 })
-            end)
-        end
-        local txt = (reporteTexto or ""):match("^%s*(.-)%s*$") or ""
-        if reporteEnviando then
-            return
-        end
-        if #txt < 10 then
-            aviso("Escribe al menos 10 caracteres.")
-            return
-        end
-        if #txt > 800 then
-            txt = txt:sub(1, 800)
-        end
-        if os.clock() - reporteUltimo < 60 then
-            aviso("Espera un minuto antes de enviar otro reporte.")
-            return
-        end
-        local enviar = getgenv().VertixReport
-        if type(enviar) ~= "function" then
-            aviso("Abre el hub desde el loader de Vertix para poder reportar.")
-            return
-        end
-        reporteEnviando = true
-        task.spawn(function()
-            local ok, enviado, why = pcall(enviar, txt, "Duelos v5.0 Remake")
-            reporteEnviando = false
-            if ok and enviado then
-                reporteUltimo = os.clock()
-                aviso("Reporte enviado. Gracias.")
-            elseif ok and why == "limite" then
-                aviso("Ya enviaste 3 reportes esta hora. Intenta más tarde.")
-            elseif ok and why == "espera" then
-                aviso("Espera un minuto antes de enviar otro reporte.")
-            else
-                aviso("No se pudo enviar el reporte. Intenta más tarde.")
-            end
-        end)
-    end
-    })
-    do
-        local avisados = {}
-        local function revisarStaff(pl)
-            local tipo = getgenv().UzStaff(pl)
-            if not tipo or pl == player or avisados[pl.UserId] then
-                return
-            end
-            avisados[pl.UserId] = true
-            pcall(function()
-                WindUI:Notify({ Title = "Staff en el servidor", Content = pl.DisplayName .. " es " .. (tipo == "owner" and "Owner" or "Admin") .. " de Vertix. Ninguna función lo afecta.",
-                Duration = 7 })
-            end)
-        end
-        for _, pl in ipairs(Players:GetPlayers()) do
-            revisarStaff(pl)
-        end
-        local cStaff = Players.PlayerAdded:Connect(revisarStaff)
-        pcall(function()
-            UzLimp[#UzLimp + 1] = function()
-                cStaff:Disconnect()
-            end
-        end)
-    end
     T:Section({ Title = "Optimización" })
     local fpsGui, fpsConn
     T:Toggle({
@@ -14585,28 +14228,6 @@ do
         end)
     end,
     })
-    local C = Tabs.Creditos
-    local foto
-    if CREADOR.FotoId ~= "" then
-        foto = "rbxassetid://" .. CREADOR.FotoId
-        pcall(function()
-            local o = game:GetObjects("rbxassetid://" .. CREADOR.FotoId)[1]
-            if o and (o:IsA("Decal") or o:IsA("Texture")) then
-                local id = tostring(o.Texture):match("id=(%d+)") or tostring(o.Texture):match("rbxassetid://(%d+)")
-                if id then
-                    foto = "rbxassetid://" .. id
-                end
-            end
-        end)
-    elseif CREADOR.RobloxId > 0 then
-        foto = avatar(CREADOR.RobloxId)
-    end
-    parrafo(C, {
-    Title = CREADOR.Nombre,
-    Desc = CREADOR.Rol .. "\nTikTok: " .. CREADOR.TikTok .. "\nDiscord: " .. CREADOR.Discord,
-    Image = foto, ImageSize = 64,
-    })
-    parrafo(C, { Title = "Agradecimientos", Desc = "Muchas gracias a esos que se quedaron cuando nada funcionaba, cuando apenas comenzaba, y también a los que usan los scripts." })
     pcall(function()
         Tabs.Inicio:Select()
     end)
