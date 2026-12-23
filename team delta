@@ -13876,6 +13876,7 @@ do
     end
     local T = Tabs.Inicio
     parrafo(T, { Title = "Bienvenido a Team Delta", Desc = "Elige una categoría y prueba cada función." })
+    parrafo(T, { Title = "👹 andresdemon6999", Desc = "Creador de Team Delta" })
     UIElements.DropIdioma = T:Dropdown({
     Title = "Idioma / Language",
     Values = { "Español", "English" },
@@ -14257,7 +14258,7 @@ do
         return f
     end
     local orb = mk("TextButton", {
-    Name = "UzivertOrb", Size = UDim2.fromOffset(60, 60), Position = UDim2.new(0, 30, 0.5, -30),
+    Name = "TeamDeltaOrb", Size = UDim2.fromOffset(60, 60), Position = UDim2.new(0, 30, 0.5, -30),
     BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 50,
     }, screenGui)
     local orbScale = mk("UIScale", { Scale = 1 }, orb)
@@ -14277,6 +14278,12 @@ do
     0) }),
     }, orbStroke)
     local orbCore = dot(orb, 50, coreCol, 3)
+    local orbSticker = mk("TextLabel", {
+    Name = "TeamDeltaSticker", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5),
+    Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(44, 44),
+    Font = Enum.Font.GothamBlack, Text = "👹", TextSize = 35, TextColor3 = Color3.new(1, 1, 1),
+    ZIndex = 10,
+    }, orb)
     local PIEL, ROSA, ROSA2, OJO = Color3.fromRGB(240, 234, 255), Color3.fromRGB(255, 170, 214), Color3.fromRGB(255, 125, 180),
     Color3.fromRGB(30, 26, 48)
     local conejo = {}
@@ -14291,6 +14298,7 @@ do
             return f
         end
         conejo.grupo = grupo
+        grupo.Visible = false
         conejo.orejaI = parte(grupo, 8, 21, 0.5, 0.5, -7, -11, PIEL, 5, -9)
         conejo.orejaD = parte(grupo, 8, 21, 0.5, 0.5, 7, -11, PIEL, 5, 9)
         parte(conejo.orejaI, 3.5, 14, 0.5, 0.56, 0, 0, ROSA, 6)
@@ -14396,7 +14404,6 @@ do
         local t = os.clock()
         orbGlow.BackgroundTransparency = (windowOpen and 0.92 or 0.84) + 0.04 * math.sin(t * 2)
         orbRingGrad.Rotation = (t * 90) % 360
-        animaConejo(t)
         for _, o in ipairs(orbiters) do
             local a = t * o.sp + o.ph
             o.f.Position = UDim2.fromScale(0.5, 0.5) + UDim2.fromOffset(math.cos(a) * o.r, math.sin(a) * o.r)
