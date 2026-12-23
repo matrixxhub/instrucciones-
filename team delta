@@ -632,13 +632,35 @@ task.spawn(function()
         return
     end
     local colorTexto = Color3.fromRGB(117, 247, 255)
+    local conectados = setmetatable({}, { __mode = "k" })
     local function aplicar(obj)
-        if not obj then
+        if not obj or not (obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox")) then
             return
         end
-        if obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox") then
-            obj.TextColor3 = colorTexto
+        local function fijarColor()
+            if not obj.Parent then
+                return
+            end
+            if obj.TextColor3 ~= colorTexto then
+                obj.TextColor3 = colorTexto
+            end
         end
+        local function fijarVisibilidad()
+            if not obj.Parent then
+                return
+            end
+            if obj.TextTransparency ~= 0 then
+                obj.TextTransparency = 0
+            end
+        end
+        fijarColor()
+        fijarVisibilidad()
+        if conectados[obj] then
+            return
+        end
+        conectados[obj] = true
+        obj:GetPropertyChangedSignal("TextColor3"):Connect(fijarColor)
+        obj:GetPropertyChangedSignal("TextTransparency"):Connect(fijarVisibilidad)
     end
     for _, objeto in ipairs(objetivo:GetDescendants()) do
         aplicar(objeto)
