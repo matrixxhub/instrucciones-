@@ -602,6 +602,78 @@ Tabs.Sonidos = ConfigSection:Tab({ Title = "Audio", Icon = "solar:speaker-bold" 
 Tabs.Items = ConfigSection:Tab({ Title = "Apariencia", Icon = "solar:crown-star-bold" })
 Tabs.Guardado = ConfigSection:Tab({ Title = "Guardado", Icon = "solar:diskette-bold" })
 Tabs.Identidad = ConfigSection:Tab({ Title = "Identidad", Icon = "solar:user-id-bold" })
+local function toBoldItalic(texto)
+    if type(texto) ~= "string" then
+        return texto
+    end
+    local salida = {}
+    local ok = pcall(function()
+        for _, code in utf8.codes(texto) do
+            if code >= 65 and code <= 90 then
+                salida[#salida + 1] = utf8.char(0x1D468 + code - 65)
+            elseif code >= 97 and code <= 122 then
+                salida[#salida + 1] = utf8.char(0x1D482 + code - 97)
+            else
+                salida[#salida + 1] = utf8.char(code)
+            end
+        end
+    end)
+    if not ok then
+        return texto
+    end
+    return table.concat(salida)
+end
+task.spawn(function()
+    local ok, main = pcall(function()
+        local ui = Window.UIElements
+        return ui and ui.Main
+    end)
+    if not (ok and main and main:IsA("GuiObject")) then
+        return
+    end
+    local estilizados = setmetatable({}, { __mode = "k" })
+    local colorTexto = Color3.fromRGB(117, 247, 255)
+    local colorBorde = Color3.fromRGB(15, 15, 20)
+    local function aplicar(obj)
+        if not (obj and obj.Parent) then
+            return
+        end
+        if not (obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox")) then
+            return
+        end
+        if obj.RichText then
+            return
+        end
+        if estilizados[obj] then
+            return
+        end
+        estilizados[obj] = true
+        local function actualizar()
+            if not obj.Parent or obj.RichText then
+                return
+            end
+            local texto = obj.Text
+            if type(texto) ~= "string" or texto == "" then
+                return
+            end
+            local convertido = toBoldItalic(texto)
+            if convertido ~= texto then
+                obj.Text = convertido
+            end
+            obj.TextColor3 = colorTexto
+            obj.TextStrokeColor3 = colorBorde
+            obj.TextStrokeTransparency = 0.15
+        end
+        actualizar()
+        obj:GetPropertyChangedSignal("Text"):Connect(actualizar)
+    end
+    for _, objeto in ipairs(main:GetDescendants()) do
+        aplicar(objeto)
+    end
+    main.DescendantAdded:Connect(function(objeto)
+        task.defer(aplicar, objeto)
+    end)
+end)
 getgenv().UZL(20)
 local UzLimp, UzExtras, UzReg = {}, {}, {}
 local UzSnapshot, UzAplicar
