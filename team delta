@@ -1996,7 +1996,8 @@ function AutoTeleportMainAlt:UnmarkPad()
             end
         end)
     end
-    self.HighlightedPad = nilend
+    self.HighlightedPad = nil
+end
 function AutoTeleportMainAlt:FindVoteRemote()
     local pkgs = ReplicatedStorage:FindFirstChild("Packages")
     local net = pkgs and pkgs:FindFirstChild("Networking")
