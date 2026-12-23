@@ -653,16 +653,7 @@ task.spawn(function()
     objetivo.DescendantAdded:Connect(function(objeto)
         task.defer(aplicar, objeto)
     end)
-    RunService.RenderStepped:Connect(function()
-        if not objetivo.Parent then
-            return
-        end
-        for _, objeto in ipairs(objetivo:GetDescendants()) do
-            if (objeto:IsA("TextLabel") or objeto:IsA("TextButton") or objeto:IsA("TextBox")) and objeto.TextTransparency ~= 0 then
-                objeto.TextTransparency = 0
-            end
-        end
-    end)
+
 end)
 getgenv().UZL(20)
 local UzLimp, UzExtras, UzReg = {}, {}, {}
